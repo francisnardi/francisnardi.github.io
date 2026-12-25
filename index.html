@@ -466,7 +466,7 @@
                         <ul class="text-secondary mt-2 ps-3">
                             <li>Matching engine pairs internal bookings with broker confirmations (by reference, then by economic key) and classifies every break: price in bps, quantity, settlement date, missing, duplicate.</li>
                             <li>Exact <strong>Decimal</strong> arithmetic (floats rejected at the API), UTC normalization and a <strong>hash-chained, tamper-evident audit trail</strong> enforced by a Postgres trigger.</li>
-                            <li><strong>Kafka</strong> ingestion with manual commits and a dead-letter queue; <strong>Terraform</strong> for AWS ECS Fargate, MSK Serverless (IAM least privilege) and RDS; CI with a 90% coverage gate (currently 100%).</li>
+                            <li><strong>Kafka</strong> ingestion with manual commits and a dead-letter queue; <strong>Terraform</strong> for AWS ECS Fargate, MSK Serverless (IAM least privilege) and RDS; CI with a 90% coverage gate.</li>
                         </ul>
                         <div class="mt-2">
                             <span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Apache Kafka</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Terraform</span><span class="tech-tag">AWS</span><span class="tech-tag">GitHub Actions</span>
