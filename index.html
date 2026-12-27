@@ -1,631 +1,390 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="auto">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Francisco José Nardi Filho | Senior Backend & Systems Architect · Technical Advisory</title>
-    <meta name="description" content="Senior backend and systems engineer (Python, Go, .NET, Kafka, PostgreSQL) with 12+ years in financial systems, low-latency microservices, and distributed architectures.">
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FontAwesome 6 -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        /* CSS Variables for Light Mode */
-        :root {
-            --bg-body: #f8f9fa;
-            --text-main: #2b2b2b;
-            --text-muted-custom: #64748b;
-            --card-bg: #ffffff;
-            --card-border: rgba(0, 0, 0, 0.05);
-            --section-title: #0f172a;
-            --border-line: #e2e8f0;
-            --tech-bg: #eff6ff;
-            --tech-color: #1d4ed8;
-            --tech-border: #bfdbfe;
-            --sub-project-border: #cbd5e1;
-            --accent-blue: #2563eb;
-            --header-subtitle: #94a3b8;
-            --headings-color: #0f172a;
-        }
-
-        /* High-Contrast Dark Mode */
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg-body: #090d16;
-                --text-main: #f8fafc;
-                --text-muted-custom: #e2e8f0;
-                --card-bg: #1e293b;
-                --card-border: rgba(255, 255, 255, 0.08);
-                --section-title: #ffffff;
-                --border-line: #334155;
-                --tech-bg: #1e3a8a;
-                --tech-color: #bfdbfe;
-                --tech-border: #3b82f6;
-                --sub-project-border: #64748b;
-                --accent-blue: #60a5fa;
-                --header-subtitle: #e2e8f0;
-                --headings-color: #f8fafc;
-            }
-
-            /* Força tipografia clara e legível em todos os textos internos */
-            body, p, li, span, div {
-                color: #f1f5f9;
-            }
-
-            /* Garante que títulos (incluindo h5 e h6 de formação e cargos) fiquem brancos/claros */
-            h1, h2, h3, h4, h5, h6, .fw-bold, .timeline-title {
-                color: #ffffff !important;
-            }
-
-            /* Sobrescreve classes utilitárias do Bootstrap */
-            .text-secondary {
-                color: #f1f5f9 !important;
-            }
-            .text-muted {
-                color: #e2e8f0 !important;
-            }
-            .timeline-date {
-                color: #cbd5e1 !important;
-            }
-            .lang-level {
-                color: #cbd5e1 !important;
-            }
-            hr {
-                border-color: #334155 !important;
-            }
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            color: var(--text-main);
-            background-color: var(--bg-body);
-            line-height: 1.6;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        .header-section {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: #ffffff;
-            padding: 3rem 0;
-            border-bottom: 4px solid #3b82f6;
-        }
-
-        .header-title {
-            font-weight: 700;
-            font-size: 2.5rem;
-            letter-spacing: -0.5px;
-        }
-
-        .header-subtitle {
-            color: var(--header-subtitle);
-            font-size: 1.25rem;
-            font-weight: 300;
-        }
-
-        .contact-badge {
-            background: rgba(255, 255, 255, 0.1);
-            color: #e2e8f0;
-            text-decoration: none;
-            padding: 0.4rem 0.8rem;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-            display: inline-block;
-            margin-right: 0.4rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-badge:hover {
-            background: #3b82f6;
-            color: #ffffff;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            margin-bottom: 1.5rem;
-            transition: background-color 0.3s ease, border-color 0.3s ease;
-        }
-
-        .section-title {
-            font-weight: 700;
-            color: var(--section-title);
-            position: relative;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 2px solid var(--border-line);
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 50px;
-            height: 2px;
-            background-color: #3b82f6;
-        }
-
-        .tech-tag {
-            background-color: var(--tech-bg);
-            color: var(--tech-color);
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 0.25rem 0.6rem;
-            border-radius: 4px;
-            display: inline-block;
-            margin-right: 0.3rem;
-            margin-bottom: 0.4rem;
-            border: 1px solid var(--tech-border);
-        }
-
-        .timeline-title {
-            font-weight: 700;
-            color: var(--section-title);
-        }
-
-        .timeline-company {
-            color: var(--accent-blue);
-            font-weight: 600;
-        }
-
-        .timeline-date {
-            color: var(--text-muted-custom);
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        .sub-project {
-            border-left: 3px solid var(--sub-project-border);
-            padding-left: 1rem;
-            margin-top: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .lang-name {
-            color: var(--accent-blue);
-            font-weight: 600;
-        }
-
-        .lang-level {
-            color: var(--text-muted-custom);
-            font-weight: 500;
-        }
-
-        .contract-box {
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            border: 1px solid #3b82f6;
-            border-radius: 10px;
-            color: #e2e8f0;
-        }
-        .contract-box h3, .contract-box h6, .contract-box strong { color: #ffffff !important; }
-        .contract-box p, .contract-box li, .contract-box span, .contract-box div { color: #e2e8f0; }
-        .contract-pill {
-            display: inline-block;
-            background: rgba(59, 130, 246, 0.18);
-            border: 1px solid #3b82f6;
-            color: #bfdbfe !important;
-            font-size: 0.8rem;
-            font-weight: 600;
-            padding: 0.25rem 0.7rem;
-            border-radius: 99px;
-            margin: 0 0.3rem 0.4rem 0;
-        }
-        .header-flag {
-            display: inline-block;
-            background: #3b82f6;
-            color: #ffffff;
-            font-size: 0.85rem;
-            font-weight: 600;
-            padding: 0.3rem 0.8rem;
-            border-radius: 6px;
-            margin-bottom: 0.9rem;
-        }
-
-        footer {
-            background-color: #0f172a;
-            color: #94a3b8;
-            padding: 2rem 0;
-            font-size: 0.9rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Francisco José Nardi Filho | Senior Software Engineer</title>
+  <meta name="description" content="Senior Software Engineer with 12+ years of experience: backend, full-stack and applied AI for financial systems. Python, C#/.NET, Go, TypeScript, React, Kafka, PostgreSQL, AWS and Azure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Palette, type and rules follow narditech.com */
+    :root{
+      color-scheme:light;
+      --paper:#f4f1ea; --paper2:#ece7db; --card:#faf7f0;
+      --ink:#16130e; --mut:#554e40; --faint:#6b6353; --copper:#8a4d16;
+      --line:rgba(22,19,14,.2); --line-soft:rgba(22,19,14,.12);
+      --serif:Fraunces,Georgia,"Times New Roman",serif;
+      --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+    }
+    @media(prefers-color-scheme:dark){
+      :root{color-scheme:dark;--paper:#171410;--paper2:#1e1a15;--card:#211c16;
+      --ink:#f0eadd;--mut:#b8ae9c;--faint:#9a907c;--copper:#d99a55;
+      --line:rgba(240,234,221,.22);--line-soft:rgba(240,234,221,.13)}
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.65 var(--sans);overflow-wrap:break-word}
+    a{color:inherit;text-underline-offset:3px}
+    a:hover{color:var(--copper)}
+    :focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+    ::selection{background:var(--copper);color:var(--paper)}
+    .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.7rem 1.1rem;z-index:100}
+    .skip:focus{left:0}
+    .w{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+    h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;line-height:1.2;margin:0}
+    strong,b{font-weight:600}
+    .kicker{font:600 .72rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--copper);margin:0 0 .7rem}
+    .meta-line{font:400 .75rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin:0 0 .35rem}
+    .btn{display:inline-flex;align-items:center;min-height:48px;padding:.75rem 1.5rem;background:var(--ink);color:var(--paper);font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--ink);border-radius:2px;white-space:nowrap}
+    .btn:hover{background:var(--copper);border-color:var(--copper);color:var(--paper)}
+    .btn.ghost{background:transparent;color:var(--ink)}
+    .btn.ghost:hover{color:var(--copper);border-color:var(--copper)}
+    .btn.small{min-height:40px;padding:.45rem 1rem;font-size:.85rem}
+    .row{display:flex;flex-wrap:wrap;gap:.8rem}
+    /* header */
+    header.site{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:2px solid var(--ink)}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+    .brand{text-decoration:none;line-height:1.15;color:var(--ink)}
+    .brand b{font-family:var(--serif);font-size:1.25rem}
+    .brand b span{color:var(--copper)}
+    .brand small{display:block;font:400 .62rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+    header nav{display:flex;align-items:center;gap:1.3rem;font-size:.92rem;font-weight:500}
+    header nav .wide{display:none;text-decoration:none;color:var(--mut)}
+    header nav .wide:hover{color:var(--copper);text-decoration:underline}
+    @media(min-width:900px){header nav .wide{display:inline}}
+    @media(max-width:480px){.brand b{font-size:1.02rem;white-space:nowrap}.brand small{font-size:.58rem;letter-spacing:.06em}.btn.small{padding:.45rem .8rem;font-size:.8rem}.bar{gap:.6rem}}
+    @media(max-width:350px){.brand b{white-space:normal}.brand small{display:none}}
+    /* hero */
+    .hero{padding:clamp(2.6rem,7vw,5rem) 0 clamp(2rem,5vw,3.4rem)}
+    .hero h1{font-size:clamp(2.5rem,6.5vw,4.8rem);line-height:1.04;margin-bottom:1.3rem}
+    .hero h1 em{color:var(--copper)}
+    .lead{font-size:clamp(1.08rem,2.2vw,1.3rem);line-height:1.6;color:var(--mut);max-width:680px;margin:0 0 2rem}
+    .contact-line{display:flex;flex-wrap:wrap;gap:.35rem 1.8rem;margin:2.2rem 0 0;padding-top:1.1rem;border-top:2px solid var(--ink);font:400 .85rem/1.9 var(--mono);color:var(--mut)}
+    /* page */
+    .page{display:grid;gap:0 4rem;padding-bottom:4rem}
+    .page>*{min-width:0}
+    @media(min-width:1000px){.page{grid-template-columns:minmax(0,1fr) 330px}}
+    .col-main>section{border-top:1px solid var(--line);padding:clamp(2.2rem,5vw,3.2rem) 0}
+    .col-main h2{font-size:clamp(1.75rem,3.6vw,2.4rem);line-height:1.12;margin-bottom:1.1rem}
+    .col-main p{margin:0 0 1rem}
+    .col-main p,.col-main li{color:var(--mut)}
+    .col-main p strong,.col-main li strong{color:var(--ink)}
+    .col-main ul{margin:0 0 1rem;padding-left:1.15rem}
+    .col-main li{margin-bottom:.45rem}
+    li::marker{color:var(--copper)}
+    .col-main p.kicker{color:var(--copper)}
+    .col-main p.meta-line{color:var(--faint);margin-bottom:.35rem}
+    .role{border-top:2px solid var(--ink);padding:1.5rem 0 1.2rem;margin-top:1.4rem}
+    .role h3,.featured h3{font-size:clamp(1.3rem,2.6vw,1.6rem);margin-bottom:.25rem}
+    .role h3 a,.featured h3 a{text-decoration:none}
+    .role h3 a:hover,.featured h3 a:hover{text-decoration:underline}
+    .col-main p.org{color:var(--copper);font-weight:600;margin-bottom:.9rem}
+    .org span{color:var(--mut);font-weight:400}
+    .sub{border-top:1px solid var(--line);padding-top:1.2rem;margin-top:1.3rem}
+    .sub h4{font-size:1.2rem;margin-bottom:.7rem}
+    .sub li{font-size:.95rem}
+    .tags{display:flex;flex-wrap:wrap;gap:.4rem}
+    .tags span{font:400 .75rem/1.5 var(--mono);color:var(--mut);border:1px solid var(--line);border-radius:2px;padding:.15rem .5rem}
+    .links{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;font:600 .85rem/1.7 var(--mono)}
+    .links a{color:var(--copper);text-decoration:none}
+    .links a:hover{text-decoration:underline}
+    .featured{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--copper);padding:1.5rem clamp(1.1rem,3vw,1.7rem) .7rem;margin:1.6rem 0 2.2rem}
+    #contracting .row{margin-top:1.5rem}
+    /* side column */
+    .col-side section{border-top:2px solid var(--ink);padding:1.2rem 0 1.8rem}
+    .col-side section:first-child{margin-top:0}
+    .col-side h2{font:600 .78rem/1.5 var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--copper);margin-bottom:.8rem}
+    .col-side ul{list-style:none;margin:0;padding:0}
+    .col-side li{padding:.75rem 0;border-top:1px solid var(--line-soft);color:var(--mut);font-size:.92rem;line-height:1.55}
+    .col-side li b{color:var(--ink)}
+    .col-side li .meta-line{display:block;margin:.1rem 0 .2rem}
+    .col-side a:not(:hover){color:var(--ink)}
+    .pairs li{display:flex;justify-content:space-between;gap:1rem}
+    .pairs span{text-align:right}
+    /* footer */
+    footer.site{border-top:2px solid var(--ink);padding:2rem 0 2.6rem;font-size:.88rem;color:var(--mut)}
+    footer.site .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 2rem}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    @media print{
+      header.site,.skip,.hero .row,#contracting .row{display:none}
+      body{background:#fff;color:#000;font-size:10pt}
+      .role,.featured,.col-side li{break-inside:avoid}
+    }
+  </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Header Section -->
-    <header class="header-section">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-8">
-                    <span class="header-flag"><i class="fa-solid fa-code me-1"></i> Available for B2B Software Engineering & Technical Advisory</span>
-                    <h1 class="header-title">Francisco José Nardi Filho</h1>
-                    <p class="header-subtitle mb-3">Senior Backend & Full-Stack Engineer | Distributed Systems & Financial Architectures</p>
-                    <div class="d-flex flex-wrap align-items-center">
-                        <span class="text-light me-3 mb-2"><i class="fa-solid fa-location-dot me-1"></i> São Paulo, SP / Guaranesia, MG, Brazil</span>
-                        <span class="text-light mb-2"><i class="fa-solid fa-passport me-1"></i> European (Italian) & Brazilian Citizenship</span>
-                    </div>
-                </div>
-                <div class="col-lg-4 mt-3 mt-lg-0 text-lg-end">
-                    <a href="https://linkedin.com/in/francisnardi" target="_blank" rel="noopener noreferrer" class="contact-badge"><i class="fa-brands fa-linkedin me-1"></i> LinkedIn</a>
-                    <a href="https://github.com/narditech" target="_blank" rel="noopener noreferrer" class="contact-badge"><i class="fa-brands fa-github me-1"></i> GitHub</a>
-                    <a href="mailto:francisco@narditech.com" class="contact-badge"><i class="fa-solid fa-envelope me-1"></i> Email</a>
-                    <a href="https://calendly.com/narditech/30min" target="_blank" rel="noopener noreferrer" class="contact-badge"><i class="fa-solid fa-calendar-check me-1"></i> Book a call</a>
-                    <a href="tel:+5535999707162" class="contact-badge"><i class="fa-solid fa-phone me-1"></i> +55 (35) 99970-7162</a>
-                </div>
-            </div>
-        </div>
-    </header>
+  <header class="site">
+    <div class="w bar">
+      <a href="#top" class="brand"><b>Francisco Nardi Filho<span>.</span></b><small>Senior Software Engineer</small></a>
+      <nav aria-label="Main">
+        <a href="#experience" class="wide">Experience</a>
+        <a href="#projects" class="wide">Projects</a>
+        <a href="#publications" class="wide">Publications</a>
+        <a href="https://narditech.com/articles/" target="_blank" rel="noopener noreferrer" class="wide">Articles ↗</a>
+        <a href="https://narditech.com/" target="_blank" rel="noopener noreferrer" class="btn small">narditech.com ↗</a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Main Content -->
-    <main class="container my-5">
-        <div class="row">
-            
-            <!-- Left Column: Summary, Experience -->
-            <div class="col-lg-8">
-                
-                <!-- Contracting -->
-                <div class="card contract-box p-4">
-                    <h3 class="mb-2"><i class="fa-solid fa-handshake me-2"></i>Technical Advisory & Direct Engagements</h3>
-                    <p class="mb-3">I deliver specialized engineering engagements, architecture consulting, and technical leadership for mission-critical software systems.</p>
-                    <div class="mb-3">
-                        <span class="contract-pill">Direct B2B Services</span>
-                        <span class="contract-pill">Architecture Consulting</span>
-                        <span class="contract-pill">Fixed-Scope & Retainers</span>
-                        <span class="contract-pill">Dedicated Senior Engineer</span>
-                        <span class="contract-pill">US / EU Time-Zone Overlap</span>
-                        <span class="contract-pill">Confidential by Default (NDA)</span>
-                    </div>
-                    <a href="mailto:francisco@narditech.com?subject=Project%20Inquiry%20-%20Technical%20Advisory" class="contact-badge"><i class="fa-solid fa-envelope me-1"></i> francisco@narditech.com</a>
-                    <a href="https://calendly.com/narditech/30min" target="_blank" rel="noopener noreferrer" class="contact-badge"><i class="fa-solid fa-calendar-check me-1"></i> Book a 30-min call</a>
-                    <a href="https://linkedin.com/in/francisnardi" target="_blank" rel="noopener noreferrer" class="contact-badge"><i class="fa-brands fa-linkedin me-1"></i> LinkedIn</a>
-                </div>
+  <main id="main">
+    <section class="hero" id="top"><div class="w">
+      <p class="kicker">Senior Software Engineer</p>
+      <h1>Francisco José <em>Nardi Filho</em></h1>
+      <p class="lead">Backend, full-stack and applied AI for financial systems, where money and records have to balance.</p>
+      <div class="row">
+        <a href="https://calendly.com/narditech/30min" target="_blank" rel="noopener noreferrer" class="btn">Book a call →</a>
+        <a href="https://narditech.com/articles/" target="_blank" rel="noopener noreferrer" class="btn ghost">Read the articles</a>
+      </div>
+      <p class="contact-line">
+        <a href="mailto:francisco@narditech.com">francisco@narditech.com</a>
+        <a href="https://linkedin.com/in/francisnardi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/narditech" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://narditech.com/" target="_blank" rel="noopener noreferrer">narditech.com</a>
+        <a href="tel:+5535999707162">+55 (35) 99970-7162</a>
+        <span>São Paulo, SP / Guaranesia, MG, Brazil</span>
+        <span>European (Italian) &amp; Brazilian Citizenship</span>
+      </p>
+    </div></section>
 
-                <!-- About / Summary -->
-                <div class="card p-4">
-                    <h3 class="section-title"><i class="fa-solid fa-user me-2"></i>Professional Objective & Summary</h3>
-                    <p class="text-secondary">
-                        Senior Full Stack Engineer with over 12 years of experience engineering, scaling, and deploying mission-critical software solutions for global institutions across <strong>Financial Systems</strong> (Capital Markets, Shareholder Services, Trading Operations, Wholesale Banking), <strong>Logistics</strong>, and <strong>Corporate Automation</strong>. Holding an M.Sc. in Computer Science from UNICAMP, followed by doctoral research in adaptive systems and machine learning, I specialize in high-throughput backend microservices, modern reactive frontends, event streaming, cloud-native architectures, and technical team governance.
-                    </p>
-                    <div class="mt-2">
-                        <span class="tech-tag">Python (FastAPI/Flask)</span>
-                        <span class="tech-tag">.NET Core (C#)</span>
-                        <span class="tech-tag">Go (Golang)</span>
-                        <span class="tech-tag">React</span>
-                        <span class="tech-tag">TypeScript</span>
-                        <span class="tech-tag">Angular</span>
-                        <span class="tech-tag">Apache Kafka</span>
-                        <span class="tech-tag">PostgreSQL (asyncpg/SQLAlchemy)</span>
-                        <span class="tech-tag">AWS (Lambda/S3/Boto3)</span>
-                        <span class="tech-tag">Azure</span>
-                        <span class="tech-tag">Docker & Kubernetes</span>
-                        <span class="tech-tag">CI/CD (Jenkins/GitFlow)</span>
-                        <span class="tech-tag">pytest & Mocking</span>
-                        <span class="tech-tag">SonarQube & Security SAST</span>
-                        <span class="tech-tag">Technical Leadership</span>
-                    </div>
-                </div>
+    <div class="w page">
+      <div class="col-main">
 
-                <!-- Professional Experience -->
-                <div class="card p-4">
-                    <h3 class="section-title"><i class="fa-solid fa-briefcase me-2"></i>Professional Experience</h3>
-                    
-                    <!-- Technology Consultancy -->
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-start flex-wrap">
-                            <div>
-                                <h5 class="timeline-title mb-0">Lead Systems Architect & Principal Engineer</h5>
-                                <span class="timeline-company">Independent Software Engineering & Technical Advisory</span>
-                            </div>
-                            <span class="timeline-date">Nov 2022 - Present | Remote</span>
-                        </div>
-                        <p class="text-secondary mt-2 mb-2">
-                            Architecture, hands-on delivery, and technical leadership of high-performance software systems for multinational enterprises and financial-technology companies. Key selected engagements:
-                        </p>
-                        
-                        <div class="sub-project">
-                            <h6 class="fw-bold mb-1">US Financial-Services Technology Leader | Shareholder Voting Platform <span class="text-muted fw-normal">(confidential client, via a global consulting firm; Apr 2026 - Sep 2026)</span></h6>
-                            <ul class="text-secondary small ps-3 mb-2">
-                                <li>Hands-on backend engineering for an enterprise calculation platform that executes institutional shareholder voting decisions for US-listed equities.</li>
-                                <li>Designed high-throughput RESTful ingestion microservices using <strong>FastAPI</strong> and <strong>Flask</strong>, handling high-volume XML, JSON, and metadata files.</li>
-                                <li>Built parsing pipelines using <strong>lxml</strong>, <strong>xml.etree</strong>, and <strong>Pydantic</strong> for schema validation, data normalization, and sanitization.</li>
-                                <li>Implemented event streaming with <strong>Apache Kafka</strong> and automated background scheduling with <strong>APScheduler</strong> and cron jobs.</li>
-                                <li>Optimized low-latency persistence on <strong>PostgreSQL</strong> using asynchronous drivers (<strong>asyncpg</strong>) and connection pooling (<strong>psycopg2</strong>, <strong>SQLAlchemy</strong>) with audit trails.</li>
-                                <li>Orchestrated automated CI/CD pipelines via <strong>Jenkins</strong> and <strong>GitFlow</strong>, enforcing code health gates with <strong>SonarQube</strong>, <strong>Checkmarx</strong>, and <strong>CAST</strong>.</li>
-                                <li>Built comprehensive automated test suites using <strong>pytest</strong> and <strong>pytest-mock</strong>, maintaining 90%+ coverage across the calculation engine.</li>
-                            </ul>
-                            <div>
-                                <span class="tech-tag">Python (FastAPI/Flask)</span><span class="tech-tag">Apache Kafka</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">AWS (Lambda/S3/Boto3)</span><span class="tech-tag">Jenkins</span><span class="tech-tag">SonarQube</span><span class="tech-tag">Checkmarx</span><span class="tech-tag">CAST</span><span class="tech-tag">Pydantic</span><span class="tech-tag">pytest</span>
-                            </div>
-                        </div>
+        <section id="contracting">
+          <p class="kicker">Contracting</p>
+          <h2>Technical advisory and direct engagements</h2>
+          <p>Available for B2B Software Engineering &amp; Technical Advisory. I deliver specialized engineering engagements, architecture consulting, and technical leadership for mission-critical software systems.</p>
+          <p class="tags"><span>Direct B2B Services</span><span>Architecture Consulting</span><span>Fixed-Scope &amp; Retainers</span><span>Dedicated Senior Engineer</span><span>US / EU Time-Zone Overlap</span><span>Confidential by Default (NDA)</span></p>
+          <div class="row">
+            <a href="mailto:francisco@narditech.com?subject=Project%20Inquiry%20-%20Technical%20Advisory" class="btn">Talk about a project →</a>
+            <a href="https://calendly.com/narditech/30min" target="_blank" rel="noopener noreferrer" class="btn ghost">Book a 30-min call</a>
+          </div>
+        </section>
 
-                        <div class="sub-project">
-                            <h6 class="fw-bold mb-1">Global Hardware-Security Company | Supply-Chain Telemetry <span class="text-muted fw-normal">(confidential client; Feb 2024 - Sep 2024)</span></h6>
-                            <ul class="text-secondary small ps-3 mb-2">
-                                <li>Engineered high-reliability backend microservices and designed internal management dashboards using React + TypeScript for monitoring supply chain global logistics.</li>
-                            </ul>
-                            <div>
-                                <span class="tech-tag">Go (Golang)</span><span class="tech-tag">Python</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Azure Service Bus</span><span class="tech-tag">React</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Azure DevOps</span>
-                            </div>
-                        </div>
+        <section id="summary">
+          <p class="kicker">Summary</p>
+          <h2>Professional objective and summary</h2>
+          <p>Senior Software Engineer with 12+ years of experience engineering, scaling, and deploying mission-critical software solutions for global institutions across <strong>Financial Systems</strong> (Capital Markets, Shareholder Services, Trading Operations, Wholesale Banking), <strong>Logistics</strong>, and <strong>Corporate Automation</strong>. Holding an M.Sc. in Computer Science from UNICAMP, followed by doctoral research in adaptive systems and machine learning, I specialize in high-throughput backend microservices, modern reactive frontends, event streaming, cloud-native architectures, and technical team governance.</p>
+          <p>Since 2024 I have worked extensively with <strong>LLMs</strong> and built <strong>AI agents</strong> that call tools under human approval, like <a href="#ledgerpilot">LedgerPilot</a> below.</p>
+          <p class="tags"><span>Python (FastAPI/Flask)</span><span>.NET Core (C#)</span><span>Go (Golang)</span><span>React</span><span>TypeScript</span><span>Angular</span><span>LLM Agents &amp; MCP</span><span>RAG, Evals &amp; Guardrails</span><span>Apache Kafka</span><span>PostgreSQL (asyncpg/SQLAlchemy)</span><span>AWS (Lambda/S3/Boto3)</span><span>Azure</span><span>Docker &amp; Kubernetes</span><span>CI/CD (Jenkins/GitFlow)</span><span>pytest &amp; Mocking</span><span>SonarQube &amp; Security SAST</span><span>Technical Leadership</span></p>
+        </section>
 
-                        <div class="sub-project">
-                            <h6 class="fw-bold mb-1">Multinational Restaurant-Franchise Platform | Self-Service Kiosks <span class="text-muted fw-normal">(confidential client; Nov 2022 - May 2023)</span></h6>
-                            <ul class="text-secondary small ps-3 mb-2">
-                                <li>Delivered integration architecture and cloud microservices for self-service digital kiosk platforms across major multinational restaurant chains.</li>
-                            </ul>
-                            <div>
-                                <span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Docker</span><span class="tech-tag">Azure</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">SQLite</span><span class="tech-tag">Bitbucket Pipelines</span>
-                            </div>
-                        </div>
-                    </div>
+        <section id="experience">
+          <p class="kicker">Track record</p>
+          <h2>Professional experience</h2>
+        <article class="role">
+          <p class="meta-line">2022–Present · Remote</p>
+          <h3>Senior Software Engineer, Independent Contractor</h3>
+          <p class="org"><a href="https://narditech.com/" target="_blank" rel="noopener noreferrer">Nardi Tech</a> · Independent Software Engineering &amp; Technical Advisory</p>
+          <p>Architecture, hands-on delivery, and technical leadership of high-performance software systems for multinational enterprises and financial-technology companies. Key selected engagements:</p>
 
-                    <hr class="my-4">
+          <div class="sub">
+            <p class="meta-line">2026 · confidential client, via a global consulting firm</p>
+            <h4>US Financial-Services Technology Leader | Shareholder Voting Platform</h4>
+            <ul>
+            <li>Hands-on backend engineering for an enterprise calculation platform that executes institutional shareholder voting decisions for US-listed equities.</li>
+            <li>Designed high-throughput RESTful ingestion microservices using <strong>FastAPI</strong> and <strong>Flask</strong>, handling high-volume XML, JSON, and metadata files.</li>
+            <li>Built parsing pipelines using <strong>lxml</strong>, <strong>xml.etree</strong>, and <strong>Pydantic</strong> for schema validation, data normalization, and sanitization.</li>
+            <li>Implemented event streaming with <strong>Apache Kafka</strong> and automated background scheduling with <strong>APScheduler</strong> and cron jobs.</li>
+            <li>Optimized low-latency persistence on <strong>PostgreSQL</strong> using asynchronous drivers (<strong>asyncpg</strong>) and connection pooling (<strong>psycopg2</strong>, <strong>SQLAlchemy</strong>) with audit trails.</li>
+            <li>Orchestrated automated CI/CD pipelines via <strong>Jenkins</strong> and <strong>GitFlow</strong>, enforcing code health gates with <strong>SonarQube</strong>, <strong>Checkmarx</strong>, and <strong>CAST</strong>.</li>
+            <li>Built comprehensive automated test suites using <strong>pytest</strong> and <strong>pytest-mock</strong>, maintaining 90%+ coverage across the calculation engine.</li>
+          </ul>
+            <p class="tags"><span>Python (FastAPI/Flask)</span><span>Apache Kafka</span><span>PostgreSQL</span><span>AWS (Lambda/S3/Boto3)</span><span>Jenkins</span><span>SonarQube</span><span>Checkmarx</span><span>CAST</span><span>Pydantic</span><span>pytest</span></p>
+          </div>
+          <div class="sub">
+            <p class="meta-line">2024 · confidential client</p>
+            <h4>Global Hardware-Security Company | Supply-Chain Telemetry</h4>
+            <ul>
+            <li>Engineered high-reliability backend microservices and designed internal management dashboards using React + TypeScript for monitoring supply chain global logistics.</li>
+          </ul>
+            <p class="tags"><span>Go (Golang)</span><span>Python</span><span>PostgreSQL</span><span>Azure Service Bus</span><span>React</span><span>TypeScript</span><span>Azure DevOps</span></p>
+          </div>
+          <div class="sub">
+            <p class="meta-line">2022–2023 · confidential client</p>
+            <h4>Multinational Restaurant-Franchise Platform | Self-Service Kiosks</h4>
+            <ul>
+            <li>Delivered integration architecture and cloud microservices for self-service digital kiosk platforms across major multinational restaurant chains.</li>
+          </ul>
+            <p class="tags"><span>Python</span><span>FastAPI</span><span>Docker</span><span>Azure</span><span>PostgreSQL</span><span>SQLite</span><span>Bitbucket Pipelines</span></p>
+          </div>
+        </article>
+        <article class="role">
+          <p class="meta-line">2024–2026 · São Paulo, Brazil</p>
+          <h3>Senior Software Engineer | Technical Leader</h3>
+          <p class="org">Technology Consulting Firm <span>(Client: Tier-1 U.S. Investment Bank, markets operations technology)</span></p>
+          <ul>
+            <li>Led technical delivery and engineered high-throughput backend APIs for Global Markets trading desks (Derivatives, FX, Fixed Income).</li>
+            <li>Designed and maintained reactive React + TypeScript dashboards used by core trading desks.</li>
+            <li>Led testing strategies with pytest and xUnit, achieving 90%+ coverage on critical financial workflows.</li>
+            <li>Coordinated global cross-functional Agile squads across LATAM, the US, and India.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>.NET Core</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>pytest</span><span>xUnit</span></p>
+        </article>
+        <article class="role">
+          <p class="meta-line">2023–2024 · São Paulo, Brazil</p>
+          <h3>Senior Back-End Developer</h3>
+          <p class="org">Technology Consulting Firm <span>(Client: Tier-1 U.S. Investment Bank, markets operations technology)</span></p>
+          <ul>
+            <li>Developed scalable Python and .NET Core APIs tailored for fixed-income asset workflows and derivative contract processing.</li>
+            <li>Implemented comprehensive automated test suites (pytest, xUnit) ensuring strict numerical data integrity.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>.NET Core</span><span>PostgreSQL</span><span>pytest</span><span>xUnit</span><span>Agile</span></p>
+        </article>
+        <article class="role">
+          <p class="meta-line">2020–2022 · São Paulo, Brazil</p>
+          <h3>Senior .NET &amp; DevOps Engineer</h3>
+          <p class="org">Largest Private Banking Conglomerate in Latin America</p>
+          <ul>
+            <li>Built secure, high-availability digital-signature web APIs in .NET Core backed by SQL Server and AWS cloud infrastructure.</li>
+            <li>Automated CI/CD deployment pipelines on Linux architectures, drastically increasing release predictability and frequency.</li>
+            <li>Mentored software engineers and aligned technical deliverables with Clean Architecture and TDD principles.</li>
+          </ul>
+          <p class="tags"><span>C# (.NET Core)</span><span>SQL Server</span><span>AWS</span><span>CI/CD</span><span>Linux</span><span>Clean Architecture</span></p>
+        </article>
+        <article class="role">
+          <p class="meta-line">2015–2019 · Campinas, SP, Brazil</p>
+          <h3>Scientific Researcher &amp; Software Engineer</h3>
+          <p class="org">Top-Tier Research University (UNICAMP)</p>
+          <ul>
+            <li>Developed adaptive testing environments and clinical recommendation microservices using Python/Flask and containerized services.</li>
+            <li>Taught software programming, algorithms, and database management architectures (SQL/NoSQL) to undergraduate computer science cohorts.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>Flask</span><span>Docker</span><span>MySQL</span><span>Data Systems</span><span>Algorithms</span></p>
+        </article>
+        </section>
 
-                    <!-- Consulting role 1 -->
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-start flex-wrap">
-                            <div>
-                                <h5 class="timeline-title mb-0">Senior Software Engineer | Technical Leader</h5>
-                                <span class="timeline-company">Technology Consulting Firm <span class="text-muted fw-normal">(Client: Tier-1 U.S. Investment Bank, markets operations technology)</span></span>
-                            </div>
-                            <span class="timeline-date">Sep 2024 - Jun 2026 | São Paulo, Brazil</span>
-                        </div>
-                        <ul class="text-secondary mt-2 ps-3">
-                            <li>Led technical delivery and engineered high-throughput backend APIs for Global Markets trading desks (Derivatives, FX, Fixed Income).</li>
-                            <li>Designed and maintained reactive React + TypeScript dashboards used by core trading desks.</li>
-                            <li>Led testing strategies with pytest and xUnit, achieving 90%+ coverage on critical financial workflows.</li>
-                            <li>Coordinated global cross-functional Agile squads across LATAM, the US, and India.</li>
-                        </ul>
-                        <div class="mt-2">
-                            <span class="tech-tag">Python</span><span class="tech-tag">.NET Core</span><span class="tech-tag">React</span><span class="tech-tag">TypeScript</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">pytest</span><span class="tech-tag">xUnit</span>
-                        </div>
-                    </div>
+        <section id="projects">
+          <p class="kicker">Projects</p>
+          <h2>Open-source projects</h2>
+          <p>Client work is under NDA. These public reference implementations follow the same standards: tested, documented and deployable. The articles behind them are on <a href="https://narditech.com/articles/" target="_blank" rel="noopener noreferrer">narditech.com</a>.</p>
 
-                    <hr class="my-4">
+          <article class="featured" id="ledgerpilot">
+            <p class="meta-line">Featured · Applied AI</p>
+            <h3><a href="https://github.com/narditech/ledgerpilot" target="_blank" rel="noopener noreferrer">LedgerPilot</a></h3>
+            <p class="org">AI finance copilot for small-business bookkeeping</p>
+            <ul>
+            <li>The <strong>agent</strong> answers questions by calling finance tools through <strong>MCP</strong>, shows its trace, and waits for a person to approve before it writes anything.</li>
+            <li>One tool contract runs on two MCP servers, in TypeScript and Python.</li>
+            <li>An <strong>eval suite</strong> of 15 scenarios checks tool choice, arguments, structured output and guardrails such as prompt injection and cross-tenant access.</li>
+            <li>Payments use Stripe in test mode, with signed webhooks that are safe to replay.</li>
+          </ul>
+            <p class="tags"><span>TypeScript</span><span>Next.js</span><span>React</span><span>Node.js</span><span>Python</span><span>PostgreSQL</span><span>MCP</span><span>Claude API</span><span>Stripe</span><span>GitHub Actions</span></p>
+            <p class="links"><a href="https://ledgerpilot.apps.grok.bot/preview" target="_blank" rel="noopener noreferrer">live demo ↗</a> <a href="https://github.com/narditech/ledgerpilot" target="_blank" rel="noopener noreferrer">code ↗</a> <a href="https://narditech.com/articles/ledgerpilot-1-reads-freely-asks-before-writing/" target="_blank" rel="noopener noreferrer">4-part article series ↗</a></p>
+          </article>
 
-                    <!-- Consulting role 2 -->
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-start flex-wrap">
-                            <div>
-                                <h5 class="timeline-title mb-0">Senior Back-End Developer</h5>
-                                <span class="timeline-company">Technology Consulting Firm <span class="text-muted fw-normal">(Client: Tier-1 U.S. Investment Bank, markets operations technology)</span></span>
-                            </div>
-                            <span class="timeline-date">Jun 2023 - Feb 2024 | São Paulo, Brazil</span>
-                        </div>
-                        <ul class="text-secondary mt-2 ps-3">
-                            <li>Developed scalable Python and .NET Core APIs tailored for fixed-income asset workflows and derivative contract processing.</li>
-                            <li>Implemented comprehensive automated test suites (pytest, xUnit) ensuring strict numerical data integrity.</li>
-                        </ul>
-                        <div class="mt-2">
-                            <span class="tech-tag">Python</span><span class="tech-tag">.NET Core</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">pytest</span><span class="tech-tag">xUnit</span><span class="tech-tag">Agile</span>
-                        </div>
-                    </div>
+        <article class="role">
+          <h3><a href="https://github.com/narditech/trade-recon" target="_blank" rel="noopener noreferrer">trade-recon</a></h3>
+          <p class="org">Trade reconciliation service for capital-markets operations</p>
+          <ul>
+            <li>Matching engine pairs internal bookings with broker confirmations (by reference, then by economic key) and classifies every break: price in bps, quantity, settlement date, missing, duplicate.</li>
+            <li>Exact <strong>Decimal</strong> arithmetic (floats rejected at the API), UTC normalization and a <strong>hash-chained, tamper-evident audit trail</strong> enforced by a Postgres trigger.</li>
+            <li><strong>Kafka</strong> ingestion with manual commits and a dead-letter queue; <strong>Terraform</strong> for AWS ECS Fargate, MSK Serverless (IAM least privilege) and RDS; CI with a 90% coverage gate.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>FastAPI</span><span>Apache Kafka</span><span>PostgreSQL</span><span>Terraform</span><span>AWS</span><span>GitHub Actions</span></p>
+          <p class="links"><a href="https://github.com/narditech/trade-recon" target="_blank" rel="noopener noreferrer">code ↗</a> <a href="https://narditech.com/articles/trade-recon-1-the-business-problem/" target="_blank" rel="noopener noreferrer">6-part article series ↗</a></p>
+        </article>
+        <article class="role">
+          <h3><a href="https://github.com/narditech/markets-trade-verify" target="_blank" rel="noopener noreferrer">markets-trade-verify</a></h3>
+          <p class="org">Trade verification lab (.NET)</p>
+          <ul>
+            <li>Books FX spot/forwards, bonds, options and interest-rate swaps; compares counterparty confirmations field by field against configurable price, notional and date tolerances.</li>
+            <li><strong>Clean Architecture</strong> on <strong>.NET 8</strong> with EF Core/SQL Server, <strong>Azure Service Bus</strong> events, xUnit + Testcontainers, and a <strong>React/TypeScript</strong> desk blotter.</li>
+          </ul>
+          <p class="tags"><span>C#</span><span>.NET 8</span><span>SQL Server</span><span>Azure Service Bus</span><span>xUnit</span><span>React</span></p>
+          <p class="links"><a href="https://github.com/narditech/markets-trade-verify" target="_blank" rel="noopener noreferrer">code ↗</a> <a href="https://narditech.com/articles/markets-trade-verify-1-two-records-one-trade/" target="_blank" rel="noopener noreferrer">4-part article series ↗</a></p>
+        </article>
+        <article class="role">
+          <h3><a href="https://github.com/narditech/market-events-go" target="_blank" rel="noopener noreferrer">market-events-go</a></h3>
+          <p class="org">Market events pipeline (Go)</p>
+          <ul>
+            <li><strong>Kafka</strong> pipeline with an idempotent consumer and average-cost position math; <strong>PostgreSQL</strong> audit trail and transactional outbox to <strong>S3</strong>.</li>
+            <li>Go <strong>Lambda</strong> daily summaries, <strong>Terraform</strong> with LocalStack, testcontainers, golangci-lint, gosec and CodeQL in CI.</li>
+          </ul>
+          <p class="tags"><span>Go</span><span>Kafka</span><span>PostgreSQL</span><span>AWS</span><span>Terraform</span></p>
+          <p class="links"><a href="https://github.com/narditech/market-events-go" target="_blank" rel="noopener noreferrer">code ↗</a> <a href="https://narditech.com/articles/market-events-go-1-duplicates-and-positions/" target="_blank" rel="noopener noreferrer">6-part article series ↗</a></p>
+        </article>
+        <article class="role">
+          <h3><a href="https://github.com/narditech/payments-grpc-lab" target="_blank" rel="noopener noreferrer">payments-grpc-lab</a></h3>
+          <p class="org">Idempotent payments API</p>
+          <ul>
+            <li>Moves money exactly once despite client retries, racing requests and network timeouts: <strong>Redis</strong> idempotency keys at a <strong>FastAPI</strong> edge.</li>
+            <li><strong>gRPC</strong> ledger records double-entry transfers atomically in <strong>DynamoDB</strong>, with deadlines, retries and gRPC-to-HTTP error mapping.</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>gRPC</span><span>FastAPI</span><span>DynamoDB</span><span>Redis</span><span>Docker</span></p>
+          <p class="links"><a href="https://github.com/narditech/payments-grpc-lab" target="_blank" rel="noopener noreferrer">code ↗</a> <a href="https://narditech.com/articles/payments-grpc-lab-1-money-moves-exactly-once/" target="_blank" rel="noopener noreferrer">7-part article series ↗</a></p>
+        </article>
+        </section>
+      </div>
 
-                    <hr class="my-4">
+      <aside class="col-side">
+        <section id="education">
+          <h2>Education</h2>
+          <ul>
+            <li><b>Doctoral Studies in Computer Science</b><span class="meta-line">UNICAMP · 2017–2019</span>Focus: Adaptive Systems, Data Science &amp; Machine Learning (doctoral research; thesis not yet defended, defense planned for 2028)</li>
+            <li><b>M.Sc. in Computer Science</b><span class="meta-line">UNICAMP · 2015–2017</span>Focus: Data Systems, Data Mining &amp; Machine Learning</li>
+            <li><b>B.Sc. in Computer Science</b><span class="meta-line">IFSULDEMINAS &amp; UMKC (USA) · 2010–2014</span>Focus: Software Engineering &amp; Data Systems (Exchange Student at UMKC)</li>
+          </ul>
+        </section>
 
-                    <!-- Private Banking -->
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-start flex-wrap">
-                            <div>
-                                <h5 class="timeline-title mb-0">Senior .NET & DevOps Engineer</h5>
-                                <span class="timeline-company">Largest Private Banking Conglomerate in Latin America</span>
-                            </div>
-                            <span class="timeline-date">Jan 2020 - Jul 2022 | São Paulo, Brazil</span>
-                        </div>
-                        <ul class="text-secondary mt-2 ps-3">
-                            <li>Built secure, high-availability digital-signature web APIs in .NET Core backed by SQL Server and AWS cloud infrastructure.</li>
-                            <li>Automated CI/CD deployment pipelines on Linux architectures, drastically increasing release predictability and frequency.</li>
-                            <li>Mentored software engineers and aligned technical deliverables with Clean Architecture and TDD principles.</li>
-                        </ul>
-                        <div class="mt-2">
-                            <span class="tech-tag">C# (.NET Core)</span><span class="tech-tag">SQL Server</span><span class="tech-tag">AWS</span><span class="tech-tag">CI/CD</span><span class="tech-tag">Linux</span><span class="tech-tag">Clean Architecture</span>
-                        </div>
-                    </div>
+        <section id="awards">
+          <h2>Hackathons &amp; awards</h2>
+          <ul>
+            <li><b>ANBIMA Hackathon (2019)</b><span class="meta-line">1st place</span>Subscription investment platform for financial products.</li>
+            <li><b>QuintoAndar Hackathon (2018)</b><span class="meta-line">1st place</span>Post-move rental service platform for essential utilities.</li>
+            <li><b>Algar Telecom Hackathon (2018)</b><span class="meta-line">1st place</span>Analytical platform for telecom churn reduction.</li>
+            <li><b>BTG Open Finance (2022)</b><br>Open Finance analytics app for personalized investments.</li>
+            <li><b>Itaú Data Battle (2020)</b><br>Land purchase recommendation system for agricultural expansion.</li>
+            <li><b>Create Challenge Switzerland (2020)</b><br>AI tools for patient screening and prognosis optimization.</li>
+          </ul>
+        </section>
 
-                    <hr class="my-4">
+        <section id="publications">
+          <h2>Publications</h2>
+          <ul>
+            <li>RODOLPHO, J.M.A.; GODOY, K.F.; ... <b>NARDI FILHO, F.J.</b> et al. "Inflammatory and neuroendocrine biomarkers associated with mental health symptoms across body mass index categories: a cross-sectional machine learning analysis", <em>Frontiers in Immunology</em>, Vol. 17, 2026. <a href="https://doi.org/10.3389/fimmu.2026.1800205" target="_blank" rel="noopener noreferrer">DOI: 10.3389/fimmu.2026.1800205</a></li>
+            <li><b>NARDI FILHO, F.J.</b> "Computerized Adaptive Testing Applied to Clinical Case Resolution", Doctoral Research, UNICAMP, 2019.</li>
+            <li><b>NARDI FILHO, F.J.</b> "Hybrid Narrative and Clinical Knowledge Base for Emergency Medicine", Master Thesis, UNICAMP, 2017.</li>
+            <li>VILHENA, P.; <b>NARDI FILHO, F.J.</b>; SILVA, R.G.T.M. "Analysis of the Socioeconomic and Cultural Questionnaire of the IFSULDEMINAS Entrance Exam", 2018.</li>
+            <li><b>NARDI FILHO, F.J.</b>; FASSBINDER, A.G.O.; SILVA, R.G.T.M. "Towards the Identification of Data Mining Techniques in the Brazilian Governmental Context", BTS (UNICAMP), 2016.</li>
+          </ul>
+        </section>
 
-                    <!-- UNICAMP -->
-                    <div>
-                        <div class="d-flex justify-content-between align-items-start flex-wrap">
-                            <div>
-                                <h5 class="timeline-title mb-0">Scientific Researcher & Software Engineer</h5>
-                                <span class="timeline-company">Top-Tier Research University (UNICAMP)</span>
-                            </div>
-                            <span class="timeline-date">Jan 2015 - Dec 2019 | Campinas, SP, Brazil</span>
-                        </div>
-                        <ul class="text-secondary mt-2 ps-3">
-                            <li>Developed adaptive testing environments and clinical recommendation microservices using Python/Flask and containerized services.</li>
-                            <li>Taught software programming, algorithms, and database management architectures (SQL/NoSQL) to undergraduate computer science cohorts.</li>
-                        </ul>
-                        <div class="mt-2">
-                            <span class="tech-tag">Python</span><span class="tech-tag">Flask</span><span class="tech-tag">Docker</span><span class="tech-tag">MySQL</span><span class="tech-tag">Data Systems</span><span class="tech-tag">Algorithms</span>
-                        </div>
-                    </div>
+        <section id="certificates">
+          <h2>Certificates</h2>
+          <ul>
+            <li><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=E4AAD60C11791E762BFAAA8E5E2DE4D5761AAA388B63FF1312F50F805ADEF732" target="_blank" rel="noopener noreferrer">Oracle Cloud Infrastructure Certified Architect Associate</a> — Oracle (2026)</li>
+            <li><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=FA59304715D83BFF3BD05A0D04895F14C4585C5ED33D2BBFF70FAA842325C468" target="_blank" rel="noopener noreferrer">Oracle Cloud Infrastructure Certified Foundations Associate</a> — Oracle (2026)</li>
+            <li>C-Pro R — ANBIMA Professional Certificate in Client Relations (formerly CPA-20)</li>
+            <li>CPA — ANBIMA Professional Certificate (formerly CPA-10)</li>
+            <li>Professional Scrum Product Owner I (PSPO I) — Scrum.org</li>
+            <li>DevOps Essentials Professional — CertiProf LLC</li>
+            <li>Digital Product Management — University of Virginia</li>
+            <li>ASP.NET 6 Fundamentals — Balta.io</li>
+            <li>Entity Framework Fundamentals — Balta.io</li>
+          </ul>
+        </section>
 
-                </div>
+        <section id="languages">
+          <h2>Languages</h2>
+          <ul class="pairs">
+            <li><b>English</b><span>Advanced / Full Professional</span></li>
+            <li><b>Portuguese</b><span>Native</span></li>
+            <li><b>Spanish</b><span>Intermediate</span></li>
+            <li><b>French</b><span>Basic</span></li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </main>
 
-
-                <!-- Open-Source Projects -->
-                <div class="card p-4">
-                    <h3 class="section-title"><i class="fa-brands fa-github me-2"></i>Open-Source Projects</h3>
-                    <p class="text-secondary small mb-3">Client work is under NDA. These public reference implementations follow the same standards: tested, documented and deployable.</p>
-
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-start flex-wrap">
-                            <div>
-                                <h5 class="timeline-title mb-0"><a href="https://github.com/narditech/trade-recon" target="_blank" rel="noopener noreferrer" class="text-reset text-decoration-none">trade-recon <i class="fa-solid fa-arrow-up-right-from-square small ms-1"></i></a></h5>
-                                <span class="timeline-company">Trade reconciliation service for capital-markets operations</span>
-                            </div>
-                            <span class="timeline-date">github.com/narditech/trade-recon</span>
-                        </div>
-                        <ul class="text-secondary mt-2 ps-3">
-                            <li>Matching engine pairs internal bookings with broker confirmations (by reference, then by economic key) and classifies every break: price in bps, quantity, settlement date, missing, duplicate.</li>
-                            <li>Exact <strong>Decimal</strong> arithmetic (floats rejected at the API), UTC normalization and a <strong>hash-chained, tamper-evident audit trail</strong> enforced by a Postgres trigger.</li>
-                            <li><strong>Kafka</strong> ingestion with manual commits and a dead-letter queue; <strong>Terraform</strong> for AWS ECS Fargate, MSK Serverless (IAM least privilege) and RDS; CI with a 90% coverage gate.</li>
-                        </ul>
-                        <div class="mt-2">
-                            <span class="tech-tag">Python</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Apache Kafka</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Terraform</span><span class="tech-tag">AWS</span><span class="tech-tag">GitHub Actions</span>
-                        </div>
-                    </div>
-
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-start flex-wrap">
-                            <div>
-                                <h5 class="timeline-title mb-0"><a href="https://github.com/narditech/markets-trade-verify" target="_blank" rel="noopener noreferrer" class="text-reset text-decoration-none">markets-trade-verify <i class="fa-solid fa-arrow-up-right-from-square small ms-1"></i></a></h5>
-                                <span class="timeline-company">Trade verification lab (.NET)</span>
-                            </div>
-                            <span class="timeline-date">github.com/narditech/markets-trade-verify</span>
-                        </div>
-                        <ul class="text-secondary mt-2 ps-3">
-                            <li>Books FX spot/forwards, bonds, options and interest-rate swaps; compares counterparty confirmations field by field against configurable price, notional and date tolerances.</li>
-                            <li><strong>Clean Architecture</strong> on <strong>.NET 8</strong> with EF Core/SQL Server, <strong>Azure Service Bus</strong> events, xUnit + Testcontainers, and a <strong>React/TypeScript</strong> desk blotter.</li>
-                        </ul>
-                        <div class="mt-2">
-                            <span class="tech-tag">C#</span><span class="tech-tag">.NET 8</span><span class="tech-tag">SQL Server</span><span class="tech-tag">Azure Service Bus</span><span class="tech-tag">xUnit</span><span class="tech-tag">React</span>
-                        </div>
-                    </div>
-
-                    <div class="mb-4">
-                        <div class="d-flex justify-content-between align-items-start flex-wrap">
-                            <div>
-                                <h5 class="timeline-title mb-0"><a href="https://github.com/narditech/market-events-go" target="_blank" rel="noopener noreferrer" class="text-reset text-decoration-none">market-events-go <i class="fa-solid fa-arrow-up-right-from-square small ms-1"></i></a></h5>
-                                <span class="timeline-company">Market events pipeline (Go)</span>
-                            </div>
-                            <span class="timeline-date">github.com/narditech/market-events-go</span>
-                        </div>
-                        <ul class="text-secondary mt-2 ps-3">
-                            <li><strong>Kafka</strong> pipeline with an idempotent consumer and average-cost position math; <strong>PostgreSQL</strong> audit trail and transactional outbox to <strong>S3</strong>.</li>
-                            <li>Go <strong>Lambda</strong> daily summaries, <strong>Terraform</strong> with LocalStack, testcontainers, golangci-lint, gosec and CodeQL in CI.</li>
-                        </ul>
-                        <div class="mt-2">
-                            <span class="tech-tag">Go</span><span class="tech-tag">Kafka</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">AWS</span><span class="tech-tag">Terraform</span>
-                        </div>
-                    </div>
-
-                    <div>
-                        <div class="d-flex justify-content-between align-items-start flex-wrap">
-                            <div>
-                                <h5 class="timeline-title mb-0"><a href="https://github.com/narditech/payments-grpc-lab" target="_blank" rel="noopener noreferrer" class="text-reset text-decoration-none">payments-grpc-lab <i class="fa-solid fa-arrow-up-right-from-square small ms-1"></i></a></h5>
-                                <span class="timeline-company">Idempotent payments API</span>
-                            </div>
-                            <span class="timeline-date">github.com/narditech/payments-grpc-lab</span>
-                        </div>
-                        <ul class="text-secondary mt-2 ps-3">
-                            <li>Moves money exactly once despite client retries, racing requests and network timeouts: <strong>Redis</strong> idempotency keys at a <strong>FastAPI</strong> edge.</li>
-                            <li><strong>gRPC</strong> ledger records double-entry transfers atomically in <strong>DynamoDB</strong>, with deadlines, retries and gRPC-to-HTTP error mapping.</li>
-                        </ul>
-                        <div class="mt-2">
-                            <span class="tech-tag">Python</span><span class="tech-tag">gRPC</span><span class="tech-tag">FastAPI</span><span class="tech-tag">DynamoDB</span><span class="tech-tag">Redis</span><span class="tech-tag">Docker</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Column: Education, Awards, Publications, Certificates, Languages -->
-            <div class="col-lg-4">
-                
-                <!-- Education -->
-                <div class="card p-4">
-                    <h4 class="section-title"><i class="fa-solid fa-graduation-cap me-2"></i>Education</h4>
-                    
-                    <div class="mb-3">
-                        <h6 class="fw-bold mb-0">Doctoral Studies in Computer Science</h6>
-                        <span class="timeline-company small">UNICAMP</span> <span class="text-muted small">| 2017 - 2019</span>
-                        <p class="text-muted small mb-0">Focus: Adaptive Systems, Data Science & Machine Learning (doctoral research; thesis not yet defended)</p>
-                    </div>
-
-                    <div class="mb-3">
-                        <h6 class="fw-bold mb-0">M.Sc. in Computer Science</h6>
-                        <span class="timeline-company small">UNICAMP</span> <span class="text-muted small">| 2015 - 2017</span>
-                        <p class="text-muted small mb-0">Focus: Data Systems, Data Mining & Machine Learning</p>
-                    </div>
-
-                    <div>
-                        <h6 class="fw-bold mb-0">B.Sc. in Computer Science</h6>
-                        <span class="timeline-company small">IFSULDEMINAS & UMKC (USA)</span> <span class="text-muted small">| 2010 - 2014</span>
-                        <p class="text-muted small mb-0">Focus: Software Engineering & Data Systems (Exchange Student at UMKC)</p>
-                    </div>
-                </div>
-
-                <!-- Hackathons & Awards -->
-                <div class="card p-4">
-                    <h4 class="section-title"><i class="fa-solid fa-trophy me-2"></i>Hackathons & Awards</h4>
-                    <ul class="list-unstyled text-secondary small mb-0">
-                        <li class="mb-2"><strong>🥇 ANBIMA Hackathon (2019):</strong> 1st Place — Subscription investment platform for financial products.</li>
-                        <li class="mb-2"><strong>🥇 QuintoAndar Hackathon (2018):</strong> 1st Place — Post-move rental service platform for essential utilities.</li>
-                        <li class="mb-2"><strong>🥇 Algar Telecom Hackathon (2018):</strong> 1st Place — Analytical platform for telecom churn reduction.</li>
-                        <li class="mb-2"><strong>BTG Open Finance (2022):</strong> Open Finance analytics app for personalized investments.</li>
-                        <li class="mb-2"><strong>Itaú Data Battle (2020):</strong> Land purchase recommendation system for agricultural expansion.</li>
-                        <li><strong>Create Challenge Switzerland (2020):</strong> AI tools for patient screening and prognosis optimization.</li>
-                    </ul>
-                </div>
-
-                <!-- Publications -->
-                <div class="card p-4">
-                    <h4 class="section-title"><i class="fa-solid fa-book-open me-2"></i>Publications</h4>
-                    <ul class="list-unstyled text-secondary small mb-0">
-                        <li class="mb-2">📜 RODOLPHO, J.M.A.; GODOY, K.F.; ... <strong>NARDI FILHO, F.J.</strong> et al. "Inflammatory and neuroendocrine biomarkers associated with mental health symptoms across body mass index categories: a cross-sectional machine learning analysis", <em>Frontiers in Immunology</em>, Vol. 17, 2026. <a href="https://doi.org/10.3389/fimmu.2026.1800205" target="_blank" rel="noopener noreferrer" class="timeline-company text-decoration-none">DOI: 10.3389/fimmu.2026.1800205</a></li>
-                        <li class="mb-2">📜 <strong>NARDI FILHO, F.J.</strong> "Computerized Adaptive Testing Applied to Clinical Case Resolution", Doctoral Research, UNICAMP, 2019.</li>
-                        <li class="mb-2">📜 <strong>NARDI FILHO, F.J.</strong> "Hybrid Narrative and Clinical Knowledge Base for Emergency Medicine", Master Thesis, UNICAMP, 2017.</li>
-                        <li class="mb-2">📜 VILHENA, P.; <strong>NARDI FILHO, F.J.</strong>; SILVA, R.G.T.M. "Analysis of the Socioeconomic and Cultural Questionnaire of the IFSULDEMINAS Entrance Exam", 2018.</li>
-                        <li>📜 <strong>NARDI FILHO, F.J.</strong>; FASSBINDER, A.G.O.; SILVA, R.G.T.M. "Towards the Identification of Data Mining Techniques in the Brazilian Governmental Context", BTS (UNICAMP), 2016.</li>
-                    </ul>
-                </div>
-
-                <!-- Certificates -->
-                <div class="card p-4">
-                    <h4 class="section-title"><i class="fa-solid fa-certificate me-2"></i>Certificates</h4>
-                    <ul class="list-unstyled text-secondary small mb-0">
-                        <li class="mb-1"><i class="fa-solid fa-check text-primary me-2"></i><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=E4AAD60C11791E762BFAAA8E5E2DE4D5761AAA388B63FF1312F50F805ADEF732" target="_blank" rel="noopener noreferrer">Oracle Cloud Infrastructure Certified Architect Associate</a> — Oracle (2026)</li>
-                        <li class="mb-1"><i class="fa-solid fa-check text-primary me-2"></i><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=FA59304715D83BFF3BD05A0D04895F14C4585C5ED33D2BBFF70FAA842325C468" target="_blank" rel="noopener noreferrer">Oracle Cloud Infrastructure Certified Foundations Associate</a> — Oracle (2026)</li>
-                        <li class="mb-1"><i class="fa-solid fa-check text-primary me-2"></i>C-Pro R — ANBIMA Professional Certificate in Client Relations (formerly CPA-20)</li>
-                        <li class="mb-1"><i class="fa-solid fa-check text-primary me-2"></i>CPA — ANBIMA Professional Certificate (formerly CPA-10)</li>
-                        <li class="mb-1"><i class="fa-solid fa-check text-primary me-2"></i>Professional Scrum Product Owner I (PSPO I) — Scrum.org</li>
-                        <li class="mb-1"><i class="fa-solid fa-check text-primary me-2"></i>DevOps Essentials Professional — CertiProf LLC</li>
-                        <li class="mb-1"><i class="fa-solid fa-check text-primary me-2"></i>Digital Product Management — University of Virginia</li>
-                        <li class="mb-1"><i class="fa-solid fa-check text-primary me-2"></i>ASP.NET 6 Fundamentals — Balta.io</li>
-                        <li><i class="fa-solid fa-check text-primary me-2"></i>Entity Framework Fundamentals — Balta.io</li>
-                    </ul>
-                </div>
-
-                <!-- Languages -->
-                <div class="card p-4">
-                    <h4 class="section-title"><i class="fa-solid fa-language me-2"></i>Languages</h4>
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="lang-name small">English</span>
-                        <span class="lang-level small">Advanced / Full Professional</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="lang-name small">Portuguese</span>
-                        <span class="lang-level small">Native</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="lang-name small">Spanish</span>
-                        <span class="lang-level small">Intermediate</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <span class="lang-name small">French</span>
-                        <span class="lang-level small">Basic</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer class="text-center">
-        <div class="container">
-            <p class="mb-0">&copy; 2026 Francisco José Nardi Filho · Senior Backend & Full-Stack Engineer. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <footer class="site"><div class="w">
+    <span>&copy; 2026 Francisco José Nardi Filho · Senior Software Engineer. All rights reserved.</span>
+    <span><a href="https://narditech.com/" target="_blank" rel="noopener noreferrer">narditech.com</a> · <a href="https://narditech.com/articles/" target="_blank" rel="noopener noreferrer">Articles</a> · <a href="https://github.com/narditech" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://linkedin.com/in/francisnardi" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+  </div></footer>
 </body>
 </html>
