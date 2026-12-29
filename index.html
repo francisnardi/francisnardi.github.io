@@ -161,9 +161,9 @@
         <section id="summary">
           <p class="kicker">Summary</p>
           <h2>Professional objective and summary</h2>
-          <p>Senior Software Engineer with 12+ years of experience engineering, scaling, and deploying mission-critical software solutions for global institutions across <strong>Financial Systems</strong> (Capital Markets, Shareholder Services, Trading Operations, Wholesale Banking), <strong>Logistics</strong>, and <strong>Corporate Automation</strong>. Holding an M.Sc. in Computer Science from UNICAMP, with doctoral studies in Computer Science, UNICAMP (2017–2019) — thesis defense planned for late 2028, I specialize in high-throughput backend microservices, modern reactive frontends, event streaming, cloud-native architectures, and technical team governance.</p>
+          <p>Senior Software Engineer with 12+ years of experience engineering, scaling, and deploying mission-critical software solutions for global institutions across <strong>Financial Systems</strong> (Capital Markets, Shareholder Services, Trading Operations, Wholesale Banking), <strong>Logistics</strong>, and <strong>Corporate Automation</strong>. Holding an M.Sc. in Computer Science from UNICAMP, with doctoral studies in Computer Science, UNICAMP (2017–2019) — thesis defense planned for 2028, I specialize in high-throughput backend microservices, modern reactive frontends, event streaming, cloud-native architectures, and technical team governance.</p>
           <p>Since 2024 I have worked extensively with <strong>LLMs</strong> and built <strong>AI agents</strong> that call tools under human approval, like <a href="#ledgerpilot">LedgerPilot</a> below.</p>
-          <p class="tags"><span>Python (FastAPI/Flask)</span><span>.NET Core (C#)</span><span>Go (Golang)</span><span>React</span><span>TypeScript</span><span>Angular</span><span>LLM Agents &amp; MCP</span><span>RAG, Evals &amp; Guardrails</span><span>Apache Kafka</span><span>PostgreSQL (asyncpg/SQLAlchemy)</span><span>AWS (Lambda/S3/Boto3)</span><span>Azure</span><span>Docker &amp; Kubernetes</span><span>CI/CD (Jenkins/GitFlow)</span><span>pytest &amp; Mocking</span><span>SonarQube &amp; Security SAST</span><span>Technical Leadership</span></p>
+          <p class="tags"><span>Python (FastAPI/Flask)</span><span>.NET Core (C#)</span><span>Go (Golang)</span><span>React</span><span>TypeScript</span><span>Angular</span><span>LLM Agents &amp; MCP</span><span>RAG, Evals &amp; Guardrails</span><span>Apache Kafka</span><span>PostgreSQL</span><span>ORMs (Entity Framework/SQLAlchemy/GORM)</span><span>AWS (Lambda/S3/Boto3)</span><span>Azure</span><span>Docker</span><span>CI/CD (Jenkins/GitFlow)</span><span>pytest &amp; Mocking</span><span>SonarQube &amp; Security SAST</span><span>Technical Leadership</span></p>
         </section>
 
         <section id="experience">
@@ -173,10 +173,10 @@
           <p class="meta-line">2022–Present · Remote</p>
           <h3>Senior Software Engineer, Independent Contractor</h3>
           <p class="org"><a href="https://narditech.com/" target="_blank" rel="noopener noreferrer">Nardi Tech</a> · Independent Software Engineering &amp; Technical Advisory</p>
-          <p>Architecture, hands-on delivery, and technical leadership of high-performance software systems for multinational enterprises and financial-technology companies. Key selected engagements:</p>
+          <p>Hands-on backend and full-stack delivery of high-performance software systems for multinational enterprises and financial-technology companies. Key selected engagements:</p>
 
           <div class="sub">
-            <p class="meta-line">2026 · confidential client, via a global consulting firm</p>
+            <p class="meta-line">2026 · confidential client</p>
             <h4>US Financial-Services Technology Leader | Shareholder Voting Platform</h4>
             <ul>
             <li>Hands-on backend engineering for an enterprise calculation platform that executes institutional shareholder voting decisions for US-listed equities.</li>
@@ -185,50 +185,61 @@
             <li>Implemented event streaming with <strong>Apache Kafka</strong> and automated background scheduling with <strong>APScheduler</strong> and cron jobs.</li>
             <li>Optimized low-latency persistence on <strong>PostgreSQL</strong> using asynchronous drivers (<strong>asyncpg</strong>) and connection pooling (<strong>psycopg2</strong>, <strong>SQLAlchemy</strong>) with audit trails.</li>
             <li>Orchestrated automated CI/CD pipelines via <strong>Jenkins</strong> and <strong>GitFlow</strong>, enforcing code health gates with <strong>SonarQube</strong>, <strong>Checkmarx</strong>, and <strong>CAST</strong>.</li>
-            <li>Built comprehensive automated test suites using <strong>pytest</strong> and <strong>pytest-mock</strong>, maintaining 90%+ coverage across the calculation engine.</li>
+            <li>Built comprehensive automated test suites using <strong>pytest</strong> and <strong>pytest-mock</strong>, in a pipeline with a 90% coverage gate.</li>
+            <li>Took part in planning and starting a migration to <strong>Kubernetes</strong>.</li>
           </ul>
-            <p class="tags"><span>Python (FastAPI/Flask)</span><span>Apache Kafka</span><span>PostgreSQL</span><span>AWS (Lambda/S3/Boto3)</span><span>Jenkins</span><span>SonarQube</span><span>Checkmarx</span><span>CAST</span><span>Pydantic</span><span>pytest</span></p>
+            <p class="tags"><span>Python (FastAPI/Flask)</span><span>Apache Kafka</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>AWS (Lambda/S3/Boto3)</span><span>Jenkins</span><span>SonarQube</span><span>Checkmarx</span><span>CAST</span><span>Pydantic</span><span>pytest</span></p>
           </div>
           <div class="sub">
             <p class="meta-line">2024 · confidential client</p>
             <h4>Global Hardware-Security Company | Supply-Chain Telemetry</h4>
             <ul>
-            <li>Engineered high-reliability backend microservices and designed internal management dashboards using React + TypeScript for monitoring supply chain global logistics.</li>
+            <li>Engineered high-reliability backend microservices in <strong>Go</strong> with <strong>GORM</strong>, and built internal management dashboards in <strong>React</strong> + TypeScript for monitoring supply chain global logistics.</li>
           </ul>
-            <p class="tags"><span>Go (Golang)</span><span>Python</span><span>PostgreSQL</span><span>Azure Service Bus</span><span>React</span><span>TypeScript</span><span>Azure DevOps</span></p>
+            <p class="tags"><span>Go (Golang)</span><span>GORM</span><span>PostgreSQL</span><span>Azure Service Bus</span><span>React</span><span>TypeScript</span><span>Azure DevOps</span></p>
           </div>
           <div class="sub">
             <p class="meta-line">2022–2023 · confidential client</p>
             <h4>Multinational Restaurant-Franchise Platform | Self-Service Kiosks</h4>
             <ul>
-            <li>Delivered integration architecture and cloud microservices for self-service digital kiosk platforms across major multinational restaurant chains.</li>
+            <li>Delivered integrations and cloud microservices for self-service digital kiosk platforms, using <strong>FastAPI</strong>, <strong>Django</strong> and <strong>SQLAlchemy</strong>.</li>
+            <li>Worked on the legacy in-store system in Python 2 with SQLite.</li>
           </ul>
-            <p class="tags"><span>Python</span><span>FastAPI</span><span>Docker</span><span>Azure</span><span>PostgreSQL</span><span>SQLite</span><span>Bitbucket Pipelines</span></p>
+            <p class="tags"><span>Python 3 and 2</span><span>FastAPI</span><span>Django</span><span>SQLAlchemy</span><span>Docker</span><span>Azure</span><span>PostgreSQL</span><span>SQLite</span><span>Bitbucket Pipelines</span></p>
           </div>
         </article>
         <article class="role">
-          <p class="meta-line">2023–2026 · São Paulo, Brazil</p>
+          <p class="meta-line">2024–2026 · São Paulo, Brazil</p>
           <h3>Senior Software Engineer | Technical Leader</h3>
-          <p class="org">Technology Consulting Firm <span>(Client: Tier-1 U.S. Investment Bank, markets operations technology)</span></p>
+          <p class="org">Evertec <span>(Client: Tier-1 U.S. Investment Bank, markets operations technology)</span></p>
           <ul>
-            <li>Joined as Senior Back-End Engineer (2023–2024), developing scalable Python and .NET Core APIs for fixed-income asset workflows and derivative contract processing, with automated test suites (pytest, xUnit) ensuring strict numerical data integrity.</li>
-            <li>Grew into technical leadership (2024–2026): led technical delivery and engineered high-throughput backend APIs for Global Markets trading desks (Derivatives, FX, Fixed Income).</li>
-            <li>Built internal front ends in TypeScript and DevExpress for foreign exchange and finance teams, on SQL Server.</li>
-            <li>Led testing strategies with pytest and xUnit, achieving 90%+ coverage on critical financial workflows.</li>
-            <li>Coordinated global cross-functional Agile squads across the U.S., India and China.</li>
+            <li>Led technical delivery and engineered high-throughput backend APIs for Global Markets trading desks (Derivatives, FX, Fixed Income).</li>
+            <li>Built internal front ends in TypeScript and DevExpress for foreign exchange and finance teams, on SQL Server with <strong>Entity Framework</strong>.</li>
+            <li>Led testing strategies with pytest and xUnit on critical financial workflows.</li>
+            <li>Worked with global teams, mostly in the U.S. and Europe.</li>
           </ul>
-          <p class="tags"><span>Python</span><span>C#/.NET</span><span>TypeScript</span><span>DevExpress</span><span>SQL Server</span><span>pytest</span><span>xUnit</span><span>Agile</span></p>
+          <p class="tags"><span>C#/.NET</span><span>Entity Framework</span><span>Python</span><span>TypeScript</span><span>DevExpress</span><span>SQL Server</span><span>pytest</span><span>xUnit</span><span>Agile</span></p>
+        </article>
+        <article class="role">
+          <p class="meta-line">2023–2024 · São Paulo, Brazil</p>
+          <h3>Senior Back-End Engineer</h3>
+          <p class="org">BRQ <span>(Client: Tier-1 U.S. Investment Bank, markets operations technology)</span></p>
+          <ul>
+            <li>Developed scalable .NET Core and Python APIs for fixed-income asset workflows and derivative contract processing, with automated test suites (pytest, xUnit) ensuring strict numerical data integrity.</li>
+          </ul>
+          <p class="tags"><span>C#/.NET</span><span>Entity Framework</span><span>Python</span><span>SQL Server</span><span>pytest</span><span>xUnit</span></p>
         </article>
         <article class="role">
           <p class="meta-line">2020–2022 · São Paulo, Brazil</p>
           <h3>Software Engineer</h3>
           <p class="org">Itaú Unibanco</p>
           <ul>
-            <li>Built secure, high-availability digital-signature web APIs in .NET Core backed by SQL Server and AWS cloud infrastructure.</li>
+            <li>Built secure, high-availability digital-signature web APIs in .NET Core and <strong>Entity Framework</strong>, backed by SQL Server and AWS cloud infrastructure.</li>
+            <li>Took part in planning and starting the migration of contract and client-data systems to <strong>Kafka</strong> and <strong>Kubernetes</strong>.</li>
             <li>Automated CI/CD deployment pipelines on Linux architectures, drastically increasing release predictability and frequency.</li>
             <li>Mentored software engineers and aligned technical deliverables with Clean Architecture and TDD principles.</li>
           </ul>
-          <p class="tags"><span>C# (.NET Core)</span><span>SQL Server</span><span>AWS</span><span>CI/CD</span><span>Linux</span><span>Clean Architecture</span></p>
+          <p class="tags"><span>C# (.NET Core)</span><span>Entity Framework</span><span>SQL Server</span><span>AWS</span><span>CI/CD</span><span>Linux</span><span>Clean Architecture</span></p>
         </article>
         <article class="role">
           <p class="meta-line">2015–2019 · Campinas, SP, Brazil</p>
@@ -340,7 +351,7 @@
         <section id="education">
           <h2>Education</h2>
           <ul>
-            <li><b>Doctoral studies in Computer Science, UNICAMP (2017–2019) — thesis defense planned for late 2028</b><span class="meta-line">UNICAMP · 2017–2019</span>Focus: Adaptive Systems, Data Science &amp; Machine Learning</li>
+            <li><b>Doctoral studies in Computer Science, UNICAMP (2017–2019) — thesis defense planned for 2028</b><span class="meta-line">UNICAMP · 2017–2019</span>Focus: Adaptive Systems, Data Science &amp; Machine Learning</li>
             <li><b>M.Sc. in Computer Science</b><span class="meta-line">UNICAMP · 2015–2017</span>Focus: Data Systems, Data Mining &amp; Machine Learning</li>
             <li><b>B.Sc. in Computer Science</b><span class="meta-line">IFSULDEMINAS &amp; UMKC (USA) · 2010–2014</span>Focus: Software Engineering &amp; Data Systems (Exchange Student at UMKC)</li>
           </ul>
